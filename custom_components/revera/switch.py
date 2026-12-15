@@ -34,7 +34,9 @@ class ReveraMuteSwitch(CoordinatorEntity[ReveraCoordinator], SwitchEntity):  # t
     def __init__(self, coordinator: ReveraCoordinator, entry: ConfigEntry) -> None:
         super().__init__(coordinator)
         self._attr_unique_id = f"{entry.entry_id}_sink_mute"
-        self._attr_device_info = DeviceInfo(identifiers={(DOMAIN, entry.entry_id)}, name=entry.title)
+        self._attr_device_info = DeviceInfo(
+            identifiers={(DOMAIN, entry.entry_id)}, name=entry.title
+        )
 
     @property
     def is_on(self) -> bool:

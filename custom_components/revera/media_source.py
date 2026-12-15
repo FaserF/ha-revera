@@ -46,7 +46,9 @@ class ReveraMediaSource(MediaSource):  # type: ignore[misc]
         ident = item.identifier or ""
         fmt = str(coord.entry.options.get(CONF_AUDIO_FORMAT, "flac"))
         if ident == "live_stream":
-            mime = "audio/flac" if fmt == "flac" else ("audio/mpeg" if fmt == "mp3" else "audio/wav")
+            mime = (
+                "audio/flac" if fmt == "flac" else ("audio/mpeg" if fmt == "mp3" else "audio/wav")
+            )
             return PlayMedia(coord.client.stream_url(fmt), mime)
 
         # Resolve track via extension audio-source first, else fallback to live stream

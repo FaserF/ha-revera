@@ -198,5 +198,7 @@ class ReveraMediaPlayer(CoordinatorEntity[ReveraCoordinator], MediaPlayerEntity)
         if match:
             await self._send("transfer", device_id=match["id"])
 
-    async def async_play_media(self, media_type: MediaType | str, media_id: str, **kwargs: Any) -> None:
+    async def async_play_media(
+        self, media_type: MediaType | str, media_id: str, **kwargs: Any
+    ) -> None:
         await self._send("play", uri=media_id)
