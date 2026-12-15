@@ -28,9 +28,15 @@ from scripts.package_extensions import build_packages
 
 async def test_config_flow_addon_and_companion(hass: HomeAssistant) -> None:
     """Test both Media Hub Add-on and Official Revera Companion ConfigFlow paths."""
-    with patch(
-        "custom_components.revera.config_flow.ReveraApiClient.get_status",
-        new=AsyncMock(return_value={"service": "media-hub"}),
+    with (
+        patch(
+            "custom_components.revera.config_flow.ReveraApiClient.get_status",
+            new=AsyncMock(return_value={"service": "media-hub"}),
+        ),
+        patch(
+            "custom_components.revera.async_setup_entry",
+            new=AsyncMock(return_value=True),
+        ),
     ):
         res = await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
         assert res["type"] == FlowResultType.FORM
@@ -44,16 +50,20 @@ async def test_config_flow_addon_and_companion(hass: HomeAssistant) -> None:
         assert res3["type"] == FlowResultType.CREATE_ENTRY
         assert res3["data"][CONF_HOST] == "127.0.0.1"
 
-    res_c = await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
-    res_c2 = await hass.config_entries.flow.async_configure(
-        res_c["flow_id"], {CONF_MODE: MODE_COMPANION}
-    )
-    assert res_c2["type"] == FlowResultType.FORM
-    res_c3 = await hass.config_entries.flow.async_configure(
-        res_c2["flow_id"], {CONF_WEBHOOK_ID: "wid_123"}
-    )
-    assert res_c3["type"] == FlowResultType.CREATE_ENTRY
-    assert res_c3["data"][CONF_WEBHOOK_ID] == "wid_123"
+    with patch(
+        "custom_components.revera.async_setup_entry",
+        new=AsyncMock(return_value=True),
+    ):
+        res_c = await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
+        res_c2 = await hass.config_entries.flow.async_configure(
+            res_c["flow_id"], {CONF_MODE: MODE_COMPANION}
+        )
+        assert res_c2["type"] == FlowResultType.FORM
+        res_c3 = await hass.config_entries.flow.async_configure(
+            res_c2["flow_id"], {CONF_WEBHOOK_ID: "wid_123"}
+        )
+        assert res_c3["type"] == FlowResultType.CREATE_ENTRY
+        assert res_c3["data"][CONF_WEBHOOK_ID] == "wid_123"
 
 
 async def test_companion_webhook_and_media_player_entity(hass: HomeAssistant) -> None:
