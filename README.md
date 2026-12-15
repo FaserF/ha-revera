@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="images/logo.png" alt="Revera Media Hub" width="420" />
+</p>
+
 # Revera Media Hub for Home Assistant
 
 <!-- ha-marketplace:exclude-start -->

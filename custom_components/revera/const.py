@@ -5,7 +5,7 @@ from __future__ import annotations
 from homeassistant.const import Platform
 
 DOMAIN = "revera"
-DEFAULT_PORT = 8098
+DEFAULT_PORT = 8198
 DEFAULT_SCAN_INTERVAL = 30
 
 CONF_HOST = "host"

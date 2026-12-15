@@ -34,7 +34,7 @@ async def test_config_flow_addon_and_companion(hass: HomeAssistant) -> None:
         res2 = await hass.config_entries.flow.async_configure(res["flow_id"], {CONF_MODE: MODE_ADDON})
         assert res2["type"] == FlowResultType.FORM
         res3 = await hass.config_entries.flow.async_configure(
-            res2["flow_id"], {CONF_HOST: "127.0.0.1", CONF_PORT: 8098}
+            res2["flow_id"], {CONF_HOST: "127.0.0.1", CONF_PORT: 8198}
         )
         assert res3["type"] == FlowResultType.CREATE_ENTRY
         assert res3["data"][CONF_HOST] == "127.0.0.1"
@@ -83,20 +83,20 @@ async def test_media_source_browse_and_resolve(hass: HomeAssistant) -> None:
     entry = MagicMock()
     entry.entry_id = "entry_addon"
     entry.title = "Revera Media Hub"
-    entry.data = {CONF_MODE: MODE_ADDON, CONF_HOST: "127.0.0.1", CONF_PORT: 8098}
+    entry.data = {CONF_MODE: MODE_ADDON, CONF_HOST: "127.0.0.1", CONF_PORT: 8198}
     entry.options = {"audio_format": "flac"}
 
     fake_client = MagicMock()
-    fake_client.stream_url.return_value = "http://127.0.0.1:8098/api/v1/audio/stream?fmt=flac"
+    fake_client.stream_url.return_value = "http://127.0.0.1:8198/api/v1/audio/stream?fmt=flac"
     coord = ReveraCoordinator(hass, fake_client, entry)
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = coord
 
     src = await async_get_media_source(hass)
     from homeassistant.components.media_source import MediaSourceItem
 
-    root = await src.async_browse_media(MediaSourceItem(hass, DOMAIN, ""))
+    root = await src.async_browse_media(MediaSourceItem(hass, DOMAIN, "", None))
     assert any(c.identifier == "live_stream" for c in root.children)
-    resolved = await src.async_resolve_media(MediaSourceItem(hass, DOMAIN, "live_stream"))
+    resolved = await src.async_resolve_media(MediaSourceItem(hass, DOMAIN, "live_stream", None))
     assert resolved.mime_type == "audio/flac"
     assert "audio/stream" in resolved.url
 

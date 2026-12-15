@@ -38,7 +38,7 @@ async def _probe_hosts(candidates: list[str], port: int) -> str | None:
             writer.close()
             await writer.wait_closed()
             return host
-        except OSError:
+        except Exception:  # noqa: BLE001
             continue
     return None
 
