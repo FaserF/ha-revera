@@ -1,0 +1,30 @@
+{
+  "domain": "revera",
+  "name": "Revera Media Hub",
+  "after_dependencies": [
+    "hassio",
+    "http"
+  ],
+  "categories": [
+    "media_player"
+  ],
+  "codeowners": [
+    "@FaserF"
+  ],
+  "config_flow": true,
+  "connectivity": [
+    "network"
+  ],
+  "documentation": "https://github.com/FaserF/ha-revera",
+  "integration_type": "hub",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/FaserF/ha-revera/issues",
+  "requirements": [],
+  "version": "1.0.0",
+  "zeroconf": [
+    {
+      "name": "Revera Media Hub*",
+      "type": "_revera-hub._tcp.local."
+    }
+  ]
+}

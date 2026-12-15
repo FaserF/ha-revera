@@ -1,0 +1,21 @@
+play_uri:
+  name: Play URI
+  description: Play a Spotify or extension URI on Revera Media Hub.
+  fields:
+    uri:
+      name: URI
+      required: true
+      selector:
+        text:
+install_extension:
+  name: Install Extension
+  description: Install a Revera extension by repository ID or .zip URL.
+  fields:
+    extension_id:
+      name: Extension ID
+      selector:
+        text:
+    url:
+      name: Package ZIP URL
+      selector:
+        text:

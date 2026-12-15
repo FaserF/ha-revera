@@ -1,0 +1,19 @@
+{
+  "id": "io.github.faserf.soundcloud_cli_bridge",
+  "name": "SoundCloud CLI Bridge",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "apiVersion": 1,
+  "author": "FaserF",
+  "description": "Optional fallback audio-source bridge using timoknapp/soundcloud-cli inside Media Hub.",
+  "category": "playback",
+  "main": "main.js",
+  "actions": [
+    { "name": "audio.source", "why": "Resolves fallback audio streams via local soundcloud-cli" },
+    { "name": "cli.bridge", "why": "Invokes whitelisted soundcloud-cli executable on Media Hub" },
+    { "name": "settings.page", "why": "Configures CLI executable name" }
+  ],
+  "settings": [
+    { "key": "cli_bin", "type": "text", "label": "CLI Binary", "default": "soundcloud-cli", "section": "playback" }
+  ]
+}

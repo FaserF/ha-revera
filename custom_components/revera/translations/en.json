@@ -1,0 +1,34 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Select Connection Mode",
+        "data": {
+          "mode": "Mode"
+        }
+      },
+      "addon": {
+        "title": "Connect to Revera Media Hub Add-on",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "api_key": "API Token (optional on internal network)"
+        }
+      },
+      "companion": {
+        "title": "Official Revera App Companion Webhook",
+        "description": "Configure this webhook URL in the ha-revera-companion extension inside the official Revera app: /api/webhook/{webhook_id}",
+        "data": {
+          "webhook_id": "Webhook ID"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to Revera Media Hub.",
+      "invalid_auth": "Invalid API token."
+    },
+    "abort": {
+      "already_configured": "This Revera instance is already configured."
+    }
+  }
+}

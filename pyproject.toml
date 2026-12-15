@@ -1,0 +1,27 @@
+[project]
+name = "ha-revera"
+version = "1.0.0"
+description = "Home Assistant integration & Revera companion extension repository for Revera Media Hub"
+authors = [{ name = "FaserF" }]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "C4"]
+ignore = ["E501", "B008"]
+
+[tool.mypy]
+explicit_package_bases = true
+python_version = "3.14"
+strict = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
