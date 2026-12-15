@@ -26,6 +26,7 @@ Home Assistant custom integration & official companion Revera extension reposito
 ## Credits & Open-Source Attribution
 
 Explicit thanks and attribution to:
+
 - **[Revera (`caruno-git/Revera`)](https://github.com/caruno-git/Revera)** (GPL-3.0)
 - **[Orpheon (`kota-zo/Orpheon`)](https://github.com/kota-zo/Orpheon)** (GPL-3.0)
 
