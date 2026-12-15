@@ -11,8 +11,29 @@ permissions:
   contents: read
 
 jobs:
-  ci:
-    uses: FaserF/repo-template/.github/workflows/reusable-ci.yml@v1.4.3
-    with:
-      project_type: "ha-integration"
-    secrets: inherit
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install dependencies and run pytest + ruff
+        run: |
+          pip install -q pytest pytest-asyncio pytest-homeassistant-custom-component ruff
+          ruff check custom_components tests
+          pytest tests/ -v
+
+  hassfest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: home-assistant/actions/hassfest@master
+
+  hacs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hacs/action@main
+        with:
+          category: integration
