@@ -26,7 +26,9 @@ from custom_components.revera.media_source import async_get_media_source
 from scripts.package_extensions import build_packages
 
 
-async def test_config_flow_addon_and_companion(hass: HomeAssistant) -> None:
+async def test_config_flow_addon_and_companion(
+    hass: HomeAssistant, socket_enabled: None
+) -> None:
     """Test both Media Hub Add-on and Official Revera Companion ConfigFlow paths."""
     with (
         patch(
