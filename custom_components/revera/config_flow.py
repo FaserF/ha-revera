@@ -109,9 +109,13 @@ class ReveraConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignor
     async def async_step_addon(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         errors: dict[str, str] = {}
         if user_input is None:
-            suggested_host = self._discovered.get(CONF_HOST) or await _probe_hosts(
-                ["local-media-hub", "media-hub", "localhost", "127.0.0.1"], DEFAULT_PORT
-            ) or "local-media-hub"
+            suggested_host = (
+                self._discovered.get(CONF_HOST)
+                or await _probe_hosts(
+                    ["local-media-hub", "media-hub", "localhost", "127.0.0.1"], DEFAULT_PORT
+                )
+                or "local-media-hub"
+            )
             suggested_port = int(self._discovered.get(CONF_PORT) or DEFAULT_PORT)
             suggested_key = str(self._discovered.get(CONF_API_KEY) or _read_local_token())
             return self.async_show_form(
@@ -156,7 +160,9 @@ class ReveraConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignor
             data={CONF_MODE: MODE_ADDON, CONF_HOST: host, CONF_PORT: port, CONF_API_KEY: api_key},
         )
 
-    async def async_step_companion(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+    async def async_step_companion(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
         """Configure webhook endpoint for the ha-revera-companion extension in official Revera."""
         if user_input is None:
             webhook_id = secrets.token_urlsafe(24)
@@ -176,7 +182,9 @@ class ReveraConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignor
 
     @staticmethod
     @callback
-    def async_get_options_flow(config_entry: config_entries.ConfigEntry) -> config_entries.OptionsFlow:
+    def async_get_options_flow(
+        config_entry: config_entries.ConfigEntry,
+    ) -> config_entries.OptionsFlow:
         return ReveraOptionsFlow(config_entry)
 
 
@@ -195,7 +203,9 @@ class ReveraOptionsFlow(config_entries.OptionsFlow):
                 {
                     vol.Optional(
                         CONF_POLLING_INTERVAL,
-                        default=self._entry.options.get(CONF_POLLING_INTERVAL, DEFAULT_SCAN_INTERVAL),
+                        default=self._entry.options.get(
+                            CONF_POLLING_INTERVAL, DEFAULT_SCAN_INTERVAL
+                        ),
                     ): int,
                     vol.Optional(
                         CONF_AUDIO_FORMAT,

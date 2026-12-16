@@ -77,8 +77,12 @@ class ReveraApiClient:
     async def list_extensions(self) -> dict[str, Any]:
         return await self._request("GET", "/api/v1/extensions")
 
-    async def install_extension(self, *, ext_id: str | None = None, url: str | None = None) -> dict[str, Any]:
-        return await self._request("POST", "/api/v1/extensions/install", json_body={"id": ext_id, "url": url})
+    async def install_extension(
+        self, *, ext_id: str | None = None, url: str | None = None
+    ) -> dict[str, Any]:
+        return await self._request(
+            "POST", "/api/v1/extensions/install", json_body={"id": ext_id, "url": url}
+        )
 
     async def get_library(self, section: str = "playlists") -> dict[str, Any]:
         return await self._request("GET", "/api/v1/library", params={"section": section})
