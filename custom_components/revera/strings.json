@@ -38,6 +38,9 @@
     },
     "abort": {
       "already_configured": "This Revera instance is already configured."
+    },
+    "progress": {
+      "connecting": "Connecting and validating configuration..."
     }
   },
   "options": {

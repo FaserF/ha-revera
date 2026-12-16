@@ -38,6 +38,9 @@
     },
     "abort": {
       "already_configured": "Diese Revera-Instanz ist bereits eingerichtet."
+    },
+    "progress": {
+      "connecting": "Verbindung wird hergestellt und Konfiguration wird geprüft..."
     }
   }
 }

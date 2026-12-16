@@ -47,6 +47,10 @@ async def test_config_flow_addon_and_companion(hass: HomeAssistant, socket_enabl
         res3 = await hass.config_entries.flow.async_configure(
             res2["flow_id"], {CONF_HOST: "127.0.0.1", CONF_PORT: 8198}
         )
+        if res3.get("step_id") == "privacy":
+            res3 = await hass.config_entries.flow.async_configure(
+                res3["flow_id"], {"privacy_accepted": True}
+            )
         assert res3["type"] == FlowResultType.CREATE_ENTRY
         assert res3["data"][CONF_HOST] == "127.0.0.1"
 
@@ -62,6 +66,10 @@ async def test_config_flow_addon_and_companion(hass: HomeAssistant, socket_enabl
         res_c3 = await hass.config_entries.flow.async_configure(
             res_c2["flow_id"], {CONF_WEBHOOK_ID: "wid_123"}
         )
+        if res_c3.get("step_id") == "privacy":
+            res_c3 = await hass.config_entries.flow.async_configure(
+                res_c3["flow_id"], {"privacy_accepted": True}
+            )
         assert res_c3["type"] == FlowResultType.CREATE_ENTRY
         assert res_c3["data"][CONF_WEBHOOK_ID] == "wid_123"
 
