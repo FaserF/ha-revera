@@ -21,11 +21,20 @@
         "data": {
           "webhook_id": "Webhook ID"
         }
+      },
+      "privacy": {
+        "title": "Data Processing & Privacy",
+        "description": "**{integration_name}** — Transparency Summary:\n\n- **Data processed:** {data_scope}\n- **Destination:** {destination}\n- **Update frequency:** {frequency}\n- **Local storage:** {storage}",
+        "data": {
+          "privacy_accepted": "I understand and accept this data processing"
+        }
       }
     },
     "error": {
       "cannot_connect": "Failed to connect to Revera Media Hub.",
-      "invalid_auth": "Invalid API token."
+      "invalid_auth": "Invalid API token.",
+      "privacy_required": "Please confirm the data processing notice to continue.",
+      "unknown": "Unexpected error occurred."
     },
     "abort": {
       "already_configured": "This Revera instance is already configured."

@@ -15,6 +15,7 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.service_info.zeroconf import ZeroconfServiceInfo
 
 from .api import ReveraApiClient, ReveraAuthError, ReveraCannotConnect
+from .config_flow_base import BaseConfigFlow, BaseOptionsFlow
 from .const import (
     CONF_API_KEY,
     CONF_AUDIO_FORMAT,
@@ -55,7 +56,7 @@ def _read_local_token() -> str:
     return ""
 
 
-class ReveraConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignore[call-arg, misc]
+class ReveraConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore[call-arg, misc]
     """Handle config flow for Revera Media Hub and Official Revera App Companion."""
 
     VERSION = 1
@@ -155,7 +156,7 @@ class ReveraConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignor
 
         await self.async_set_unique_id(f"media_hub_{host}_{port}")
         self._abort_if_unique_id_configured()
-        return self.async_create_entry(
+        return await self.async_finish_with_privacy(
             title=f"Revera Media Hub ({host})",
             data={CONF_MODE: MODE_ADDON, CONF_HOST: host, CONF_PORT: port, CONF_API_KEY: api_key},
         )
@@ -175,7 +176,7 @@ class ReveraConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignor
         wid = str(user_input[CONF_WEBHOOK_ID]).strip()
         await self.async_set_unique_id(f"revera_companion_{wid}")
         self._abort_if_unique_id_configured()
-        return self.async_create_entry(
+        return await self.async_finish_with_privacy(
             title="Revera App Companion",
             data={CONF_MODE: MODE_COMPANION, CONF_WEBHOOK_ID: wid},
         )
@@ -188,7 +189,7 @@ class ReveraConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignor
         return ReveraOptionsFlow(config_entry)
 
 
-class ReveraOptionsFlow(config_entries.OptionsFlow):
+class ReveraOptionsFlow(BaseOptionsFlow):
     """Options flow for Revera Media Hub."""
 
     def __init__(self, entry: config_entries.ConfigEntry) -> None:
