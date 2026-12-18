@@ -20,5 +20,9 @@
       "name": "revera media hub*",
       "type": "_revera-hub._tcp.local."
     }
+  ],
+  "dependencies": [
+    "http",
+    "panel_custom"
   ]
 }
