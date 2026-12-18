@@ -9,6 +9,10 @@
     "@FaserF"
   ],
   "config_flow": true,
+  "dependencies": [
+    "http",
+    "panel_custom"
+  ],
   "documentation": "https://github.com/FaserF/ha-revera",
   "integration_type": "hub",
   "iot_class": "local_push",
@@ -20,9 +24,5 @@
       "name": "revera media hub*",
       "type": "_revera-hub._tcp.local."
     }
-  ],
-  "dependencies": [
-    "http",
-    "panel_custom"
   ]
 }
